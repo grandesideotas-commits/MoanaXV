@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV - Moana | Y2K Party</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --fucsia: #ff007f;
+            --fucsia-claro: #ff66b2;
+            --plata: #e2e8f0;
+            --oscuro: #0f0714;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--oscuro);
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 0, 127, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(192, 192, 192, 0.2) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org d='M30 0L33 27L60 30L33 33L30 60L27 33L0 30L27 27Z' fill='%23ffffff' fill-opacity='0.06'/%3E%3C/svg%3E");
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        .chrome-text {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 45%, #71717a 50%, #f4f4f5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(255, 0, 127, 0.8));
+            text-transform: uppercase;
+        }
+
+        .badge-y2k {
+            display: inline-block;
+            border: 1px solid var(--fucsia-claro);
+            background: rgba(255, 0, 127, 0.15);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+        }
+
+        h1 {
+            font-size: 3.4rem;
+            letter-spacing: 4px;
+            margin: 10px 0;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--fucsia-claro);
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(255, 0, 127, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .card::before {
+            content: "✦";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--fucsia);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--plata);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .time-box {
+            flex: 1;
+            background: rgba(15, 7, 20, 0.8);
+            border: 1px solid var(--fucsia);
+            border-radius: 15px;
+            padding: 12px 5px;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 8px var(--fucsia);
+        }
+
+        .time-box small {
+            font-size: 0.7rem;
+            color: var(--fucsia-claro);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-text {
+            font-size: 1.05rem;
+            margin: 8px 0;
+            color: #f8fafc;
+        }
+
+        .highlight {
+            color: var(--fucsia-claro);
+            font-weight: 700;
+        }
+
+        .alias-box {
+            background: rgba(15, 7, 20, 0.75);
+            border: 1px dashed var(--fucsia-claro);
+            border-radius: 14px;
+            padding: 12px;
+            margin: 14px 0 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px 25px;
+            margin-top: 12px;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+        }
+
+        .btn-fucsia {
+            background: linear-gradient(90deg, #ff007f, #ff4da6, #ff007f);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.7);
+        }
+
+        .btn-plata {
+            background: linear-gradient(180deg, #ffffff, #cbd5e1);
+            color: #0f0714;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff007f, #c0c0c0);
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.9);
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 220px;
+            border-radius: 16px;
+            border: 1px solid var(--plata);
+            margin-top: 15px;
+        }
+
+        footer {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 20px;
+            padding-bottom: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" onclick="toggleMusic()" id="music-toggle" title="Música">🎵</button>
+
+    <div class="container">
+        <div class="badge-y2k">✦ Y2K EDITION ✦</div>
+        <p class="subtitle">MIS XV AÑOS</p>
+        <h1 class="chrome-text">MOANA</h1>
+        <p class="info-text" style="margin-bottom: 25px;">¡Preparate para brillar en una noche inolvidable!</p>
+
+        <div class="card">
+            <h2>FALTAN</h2>
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><small>Días</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Hs</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>¿CUÁNDO Y DÓNDE?</h2>
+            <p class="info-text"><span class="highlight">Fecha:</span> Sábado 13 de Febrero de 2027</p>
+            <p class="info-text"><span class="highlight">Horario:</span> De 21:30 a 05:30 hs</p>
+            <p class="info-text"><span class="highlight">Salón:</span> Jano's Morón</p>
+            <p class="info-text">Av. Presidente Perón 4852, Morón</p>
+
+            <iframe 
+                class="map-frame"
+                src="https://google.com" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+
+            <a href="https://google.com" target="_blank" class="btn btn-plata">
+                📍 Abrir en GPS / Maps
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>DRESS CODE</h2>
+            <p class="info-text">Elegante / Glamour 2000s</p>
+            <p style="font-size: 0.85rem; color: var(--fucsia-claro); margin-top: 5px;">
+                ¡Sumale brillos, strass o un toque plateado a tu look!
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>PLAYLIST DE LA NOCHE</h2>
+            <p class="info-text">¿Qué tema no puede faltar en la pista?</p>
+            <a href="https://wa.me" target="_blank" class="btn btn-plata">
+                🎧 Sugerir canción
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>REGALOS</h2>
+            <p class="info-text">Tu presencia es lo más importante, pero si deseás hacerme un regalo podés hacerlo por transferencia:</p>
+            <div class="alias-box" id="alias-text">Moacumple15</div>
+            <button onclick="copiarAlias()" id="btn-alias" class="btn btn-plata">
+                📋 Copiar Alias
+            </button>
+        </div>
+
+        <div class="card">
